@@ -1,5 +1,4 @@
 User-agent: *
 Disallow:
 
-
-Sitemap: https://www.solarreinigung-hamburg.de/sitemap.xml
+Sitemap: https://solarreinigung-hamburg.de/sitemap.xml

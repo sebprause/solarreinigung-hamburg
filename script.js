@@ -1,52 +1,46 @@
-// Initialize Lucide Icons
-lucide.createIcons();
-
-// Register ScrollTrigger
-gsap.registerPlugin(ScrollTrigger);
-
-// Navbar Scroll Effect
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add('shadow-md');
-    } else {
-        navbar.classList.remove('shadow-md');
+// Solarreinigung Hamburg – kleines Skript ohne externe Bibliotheken
+(function () {
+    // Wisch-Animation am Modul: bei reduzierter Bewegung sofort Endzustand zeigen
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.module-figure animate, .module-figure animateTransform').forEach(function (a) { a.remove(); });
     }
-});
 
-// Reveal Animations
-const revealElements = document.querySelectorAll('.reveal-up');
+    // Kopfzeile: Linie beim Scrollen
+    var header = document.querySelector('.site-header');
+    if (header) {
+        var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+    }
 
-revealElements.forEach((element) => {
-    gsap.fromTo(element, 
-        { 
-            y: 30,
-            opacity: 0 
-        },
-        {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            ease: "power2.out",
-            scrollTrigger: {
-                trigger: element,
-                start: "top 85%",
-                toggleActions: "play none none reverse"
+    // Mobiles Menü
+    var btn = document.querySelector('.menu-btn');
+    var nav = document.getElementById('nav');
+    if (btn && nav) {
+        var setOpen = function (open) {
+            nav.classList.toggle('is-open', open);
+            btn.setAttribute('aria-expanded', String(open));
+            btn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+            btn.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+        };
+        btn.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
+        nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    }
+
+    // Einblenden beim Scrollen
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-in'); });
+        return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
             }
-        }
-    );
-});
-
-// Smooth Scroll for Anchor Links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
+        });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+})();
