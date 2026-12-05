@@ -489,6 +489,9 @@ h4 { font-size: 1.06rem; line-height: 1.3; }
 .legal-num { color: var(--muted); font-family: var(--f-mono); font-size: .8em; font-weight: 600; margin-right: .2em; }
 .legal-box { background: var(--kalk); border-radius: var(--r); padding: 22px 24px; margin: 0 0 1.2em; }
 .legal-box > :last-child { margin-bottom: 0; }
+.legal-box strong { font-weight: 650; color: var(--ink); }
+.legal-block a { color: var(--ink); text-decoration: none; }
+.legal-block a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .legal-source { margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 .legal-q { font-weight: 700; color: var(--ink); margin: 1.4em 0 .4em !important; }
 .legal-box .legal-q:first-child { margin-top: 0 !important; }
